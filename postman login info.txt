@@ -1,0 +1,7 @@
+POST http://localhost:3000/api/auth/login
+
+JSON
+{
+  "email": "test@example.com",
+  "password": "test1234"
+}

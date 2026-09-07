@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>NAU Convention Manager</title>
+
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand-area">
+        <img
+          class="site-logo"
+          src="https://iit.tn/wp-content/uploads/2024/05/nau3-removebg-preview.png"
+          alt="North American University logo"
+        >
+
+        <div class="brand-text">
+          <p class="eyebrow">NAU PARTNERSHIPS</p>
+          <h1>Convention Manager</h1>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span
+          id="sessionUser"
+          class="session-user hidden"
+        ></span>
+
+        <button
+          id="logoutButton"
+          type="button"
+          class="button button-secondary hidden"
+        >
+          Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginSection" class="card login-card">
+      <div class="section-heading">
+        <p class="eyebrow">SECURE ACCESS</p>
+
+        <h2>Sign in</h2>
+
+        <p>
+          Sign in to browse NAU partnership conventions.
+        </p>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label for="loginEmail">Email</label>
+
+        <input
+          id="loginEmail"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+        >
+
+        <label for="loginPassword">Password</label>
+
+        <input
+          id="loginPassword"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button
+          type="submit"
+          class="button button-primary"
+        >
+          Sign in
+        </button>
+
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </section>
+
+    <section id="appSection" class="hidden">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">PARTNERSHIP DIRECTORY</p>
+          <h2>Browse conventions</h2>
+
+          <p>
+            Search and filter available NAU partnerships.
+          </p>
+        </div>
+      </div>
+
+      <section class="card filters-card">
+        <form id="filtersForm" class="filters-grid">
+          <div class="filter-field search-field">
+            <label for="searchInput">Search</label>
+
+            <input
+              id="searchInput"
+              name="search"
+              type="search"
+              placeholder="Title, partner, or domain"
+              autocomplete="off"
+            >
+
+            <div
+              id="suggestions"
+              class="suggestions hidden"
+            ></div>
+          </div>
+
+          <div class="filter-field">
+            <label for="domainInput">Domain ID</label>
+
+            <input
+              id="domainInput"
+              name="domain"
+              type="number"
+              min="1"
+              placeholder="Example: 1"
+            >
+          </div>
+
+          <div class="filter-field">
+            <label for="partnerTypeInput">
+              Partner type
+            </label>
+
+            <select
+              id="partnerTypeInput"
+              name="partner_type"
+            >
+              <option value="">All types</option>
+              <option value="company">Company</option>
+              <option value="university">University</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="cityInput">City</label>
+
+            <select id="cityInput" name="city">
+              <option value="">All cities</option>
+              <option value="Ariana">Ariana</option>
+              <option value="Béja">Béja</option>
+              <option value="Ben Arous">Ben Arous</option>
+              <option value="Bizerte">Bizerte</option>
+              <option value="Gabès">Gabès</option>
+              <option value="Gafsa">Gafsa</option>
+              <option value="Jendouba">Jendouba</option>
+              <option value="Kairouan">Kairouan</option>
+              <option value="Kasserine">Kasserine</option>
+              <option value="Kebili">Kebili</option>
+              <option value="Kef">Kef</option>
+              <option value="Mahdia">Mahdia</option>
+              <option value="Manouba">Manouba</option>
+              <option value="Medenine">Medenine</option>
+              <option value="Monastir">Monastir</option>
+              <option value="Nabeul">Nabeul</option>
+              <option value="Sfax">Sfax</option>
+              <option value="Sidi Bouzid">Sidi Bouzid</option>
+              <option value="Siliana">Siliana</option>
+              <option value="Sousse">Sousse</option>
+              <option value="Tataouine">Tataouine</option>
+              <option value="Tozeur">Tozeur</option>
+              <option value="Tunis">Tunis</option>
+              <option value="Zaghouan">Zaghouan</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="goalInput">Partner goal</label>
+
+            <select id="goalInput" name="partner_goal">
+              <option value="">All goals</option>
+              <option value="profit">Profit</option>
+              <option value="association">
+                Association
+              </option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button
+              type="submit"
+              class="button button-primary"
+            >
+              Apply filters
+            </button>
+
+            <button
+              id="resetFiltersButton"
+              type="button"
+              class="button button-secondary"
+            >
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <p id="listMessage" class="message"></p>
+
+      <section
+        id="conventionsList"
+        class="conventions-grid"
+      ></section>
+
+      <nav
+        class="pagination"
+        aria-label="Convention pagination"
+      >
+        <button
+          id="previousPageButton"
+          type="button"
+          class="button button-secondary"
+        >
+          Previous
+        </button>
+
+        <span id="paginationInfo"></span>
+
+        <button
+          id="nextPageButton"
+          type="button"
+          class="button button-secondary"
+        >
+          Next
+        </button>
+      </nav>
+    </section>
+  </main>
+
+  <div id="detailModal" class="modal hidden">
+    <div
+      class="modal-backdrop"
+      data-close-modal
+    ></div>
+
+    <section
+      class="modal-content"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailTitle"
+    >
+      <button
+        id="closeModalButton"
+        type="button"
+        class="modal-close"
+        aria-label="Close details"
+      >
+        ×
+      </button>
+
+      <div id="detailContent"></div>
+    </section>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>

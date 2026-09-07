@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>404 — Page Not Found | NAU Convention Manager</title>
+
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <style>
+    :root {
+      --error-navy: var(--navy, #12395b);
+      --error-blue: var(--blue, #1769aa);
+      --error-light-blue: #eaf4fb;
+      --error-white: #ffffff;
+      --error-text: #1f3347;
+      --error-muted: var(--gray-600, #5e6b78);
+      --error-shadow: var(
+        --shadow,
+        0 18px 45px rgba(17, 52, 82, 0.22)
+      );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      color: var(--error-text);
+      background: var(--error-navy);
+      font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+    }
+
+    .not-found-page {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      place-items: center;
+      overflow: hidden;
+      padding: 2rem 1rem;
+      isolation: isolate;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(7, 35, 59, 0.9),
+          rgba(16, 94, 151, 0.63)
+        ),
+        url("https://iit.tn/wp-content/uploads/2024/05/DSC_38695-copie-scaled-1-640x288.webp")
+          center / cover no-repeat;
+    }
+
+    .not-found-page::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background:
+        radial-gradient(
+          circle at top left,
+          rgba(255, 255, 255, 0.18),
+          transparent 38%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(4, 26, 45, 0.2),
+          rgba(4, 26, 45, 0.75)
+        );
+    }
+
+    .not-found-card {
+      width: min(100%, 720px);
+      padding: clamp(2rem, 6vw, 4rem);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 24px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: var(--error-shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .not-found-logo {
+      display: block;
+      width: min(190px, 52vw);
+      max-height: 100px;
+      margin: 0 auto 1.5rem;
+      object-fit: contain;
+    }
+
+    .not-found-eyebrow {
+      margin: 0 0 0.65rem;
+      color: var(--error-blue);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .not-found-code {
+      margin: 0;
+      color: var(--error-navy);
+      font-size: clamp(5rem, 17vw, 10rem);
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.09em;
+      text-shadow: 0 5px 0 var(--error-light-blue);
+    }
+
+    .not-found-title {
+      margin: 1.55rem 0 0.75rem;
+      color: var(--error-navy);
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      line-height: 1.15;
+    }
+
+    .not-found-message {
+      max-width: 520px;
+      margin: 0 auto;
+      color: var(--error-muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .not-found-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .not-found-actions .button {
+      min-width: 210px;
+      text-decoration: none;
+    }
+
+    .not-found-actions .button-primary {
+      color: #ffffff;
+      background: var(--error-blue);
+      border-color: var(--error-blue);
+    }
+
+    .not-found-actions .button-primary:hover {
+      background: var(--error-navy);
+      border-color: var(--error-navy);
+    }
+
+    .not-found-footer {
+      margin: 1.75rem 0 0;
+      color: var(--error-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 560px) {
+      .not-found-card {
+        border-radius: 18px;
+      }
+
+      .not-found-actions .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="not-found-page">
+    <section
+      class="not-found-card"
+      aria-labelledby="notFoundTitle"
+    >
+      <img
+        class="not-found-logo"
+        src="https://iit.tn/wp-content/uploads/2024/05/nau3-removebg-preview.png"
+        alt="North American University logo"
+      >
+
+      <p class="not-found-eyebrow">
+        NAU Convention Manager
+      </p>
+
+      <p
+        class="not-found-code"
+        aria-hidden="true"
+      >
+        404
+      </p>
+
+      <h1
+        id="notFoundTitle"
+        class="not-found-title"
+      >
+        Page not found
+      </h1>
+
+      <p class="not-found-message">
+        The page you requested does not exist, may have moved,
+        or the address may be incorrect. Return to the sign-in page
+        to continue using the NAU Convention Manager.
+      </p>
+
+      <div class="not-found-actions">
+        <a
+          class="button button-primary"
+          href="/"
+        >
+          Return to sign in
+        </a>
+      </div>
+
+      <p class="not-found-footer">
+        North American University — Convention Manager
+      </p>
+    </section>
+  </main>
+</body>
+</html>
